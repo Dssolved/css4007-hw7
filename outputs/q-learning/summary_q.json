@@ -1,0 +1,129 @@
+{
+  "train_cutoffs": {
+    "seed11_eps0.2": 0,
+    "seed11_eps0": 0,
+    "seed22_eps0.2": 0,
+    "seed22_eps0": 0,
+    "seed33_eps0.2": 0,
+    "seed33_eps0": 0
+  },
+  "evaluation": [
+    {
+      "seed": 11,
+      "eval_seed": 1011,
+      "policy": "baseline",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 2962,
+      "losses": 6462,
+      "draws": 576,
+      "cutoffs": 0,
+      "mean_reward": -0.35,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 11,
+      "eval_seed": 1011,
+      "policy": "Q-learning epsilon 0.2",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4182,
+      "losses": 4897,
+      "draws": 921,
+      "cutoffs": 0,
+      "mean_reward": -0.0715,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 11,
+      "eval_seed": 1011,
+      "policy": "Q-learning epsilon 0",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4140,
+      "losses": 4837,
+      "draws": 1023,
+      "cutoffs": 0,
+      "mean_reward": -0.0697,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 22,
+      "eval_seed": 1022,
+      "policy": "baseline",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 2935,
+      "losses": 6481,
+      "draws": 584,
+      "cutoffs": 0,
+      "mean_reward": -0.3546,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 22,
+      "eval_seed": 1022,
+      "policy": "Q-learning epsilon 0.2",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4265,
+      "losses": 4841,
+      "draws": 894,
+      "cutoffs": 0,
+      "mean_reward": -0.0576,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 22,
+      "eval_seed": 1022,
+      "policy": "Q-learning epsilon 0",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4100,
+      "losses": 4979,
+      "draws": 921,
+      "cutoffs": 0,
+      "mean_reward": -0.0879,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 33,
+      "eval_seed": 1033,
+      "policy": "baseline",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 2950,
+      "losses": 6496,
+      "draws": 554,
+      "cutoffs": 0,
+      "mean_reward": -0.3546,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 33,
+      "eval_seed": 1033,
+      "policy": "Q-learning epsilon 0.2",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4230,
+      "losses": 4947,
+      "draws": 823,
+      "cutoffs": 0,
+      "mean_reward": -0.0717,
+      "tie_decisions": 0
+    },
+    {
+      "seed": 33,
+      "eval_seed": 1033,
+      "policy": "Q-learning epsilon 0",
+      "games": 10000,
+      "completed": 10000,
+      "wins": 4242,
+      "losses": 4834,
+      "draws": 924,
+      "cutoffs": 0,
+      "mean_reward": -0.0592,
+      "tie_decisions": 0
+    }
+  ]
+}

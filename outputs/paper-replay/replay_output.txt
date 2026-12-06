@@ -1,0 +1,104 @@
+HW7 Part C: replay of the paper calculations
+Python 3.13.5; alpha=0.1, gamma=1.0
+Input: 4 games, 8 transitions (data/paper-games.csv, labels from data/states.csv)
+Fixed policy (hit below 20, stick at 20/21): A->hit, B->stick, C->hit, D->hit, E->stick
+
+======================================================================
+MODEL-BASED LEARNING
+Counts n(s,a):
+  n(A,hit) = 3
+  n(B,stick) = 2
+  n(C,hit) = 1
+  n(D,hit) = 1
+  n(E,stick) = 1
+Learned model: n(s,a,s'), T = n(s,a,s')/n(s,a), R = mean reward
+  (A,hit,B): n=2, n(s,a)=3, T=0.666666666667, R=0/2 = 0
+  (B,stick,END): n=2, n(s,a)=2, T=1, R=0/2 = 0
+  (A,hit,END): n=1, n(s,a)=3, T=0.333333333333, R=-1/1 = -1
+  (C,hit,D): n=1, n(s,a)=1, T=1, R=0/1 = 0
+  (D,hit,E): n=1, n(s,a)=1, T=1, R=0/1 = 0
+  (E,stick,END): n=1, n(s,a)=1, T=1, R=0/1 = 0
+Pairs not listed above were never observed (unobserved).
+Sweep 1 (uses only sweep 0 values, no max):
+  V1(A) = -0.333333333333
+  V1(B) = 0
+  V1(C) = 0
+  V1(D) = 0
+  V1(E) = 0
+Sweep 2 (uses only sweep 1 values, no max):
+  V2(A) = -0.333333333333
+  V2(B) = 0
+  V2(C) = 0
+  V2(D) = 0
+  V2(E) = 0
+
+======================================================================
+EVERY-VISIT MONTE CARLO (one pass over games 1-4)
+  game 1 step 1 state A: return = 1
+  game 1 step 2 state B: return = 1
+  game 2 step 1 state A: return = -1
+  game 3 step 1 state C: return = 0
+  game 3 step 2 state D: return = 0
+  game 3 step 3 state E: return = 0
+  game 4 step 1 state A: return = -1
+  game 4 step 2 state B: return = -1
+Averages:
+  A: n = 3, mean = -0.333333333333
+  B: n = 2, mean = 0
+  C: n = 1, mean = 0
+  D: n = 1, mean = 0
+  E: n = 1, mean = 0
+
+======================================================================
+TD(0): two passes over games 1-4, values kept between games and passes
+  [pass 1 update 1 (game 1 step 1)] V(A): old=0, r=0, V(B)=0, target=0, new=0
+  [pass 1 update 2 (game 1 step 2)] V(B): old=0, r=1, V(END)=0, target=1, new=0.1
+  [pass 1 update 3 (game 2 step 1)] V(A): old=0, r=-1, V(END)=0, target=-1, new=-0.1
+  [pass 1 update 4 (game 3 step 1)] V(C): old=0, r=0, V(D)=0, target=0, new=0
+  [pass 1 update 5 (game 3 step 2)] V(D): old=0, r=0, V(E)=0, target=0, new=0
+  [pass 1 update 6 (game 3 step 3)] V(E): old=0, r=0, V(END)=0, target=0, new=0
+  [pass 1 update 7 (game 4 step 1)] V(A): old=-0.1, r=0, V(B)=0.1, target=0.1, new=-0.08
+  [pass 1 update 8 (game 4 step 2)] V(B): old=0.1, r=-1, V(END)=0, target=-1, new=-0.01
+  [pass 2 update 9 (game 1 step 1)] V(A): old=-0.08, r=0, V(B)=-0.01, target=-0.01, new=-0.073
+  [pass 2 update 10 (game 1 step 2)] V(B): old=-0.01, r=1, V(END)=0, target=1, new=0.091
+  [pass 2 update 11 (game 2 step 1)] V(A): old=-0.073, r=-1, V(END)=0, target=-1, new=-0.1657
+  [pass 2 update 12 (game 3 step 1)] V(C): old=0, r=0, V(D)=0, target=0, new=0
+  [pass 2 update 13 (game 3 step 2)] V(D): old=0, r=0, V(E)=0, target=0, new=0
+  [pass 2 update 14 (game 3 step 3)] V(E): old=0, r=0, V(END)=0, target=0, new=0
+  [pass 2 update 15 (game 4 step 1)] V(A): old=-0.1657, r=0, V(B)=0.091, target=0.091, new=-0.14003
+  [pass 2 update 16 (game 4 step 2)] V(B): old=0.091, r=-1, V(END)=0, target=-1, new=-0.0181
+Final TD(0) values after pass 2:
+  V(A) = -0.14003
+  V(B) = -0.0181
+  V(C) = 0
+  V(D) = 0
+  V(E) = 0
+
+======================================================================
+Q-LEARNING: fresh zero table, two passes, max over BOTH actions at the successor
+  [pass 1 update 1 (game 1 step 1)] Q(A,hit): old=0, r=0, max(Q(B,hit)=0, Q(B,stick)=0) = 0, target=0, new=0
+  [pass 1 update 2 (game 1 step 2)] Q(B,stick): old=0, r=1, END -> 0 = 0, target=1, new=0.1
+  [pass 1 update 3 (game 2 step 1)] Q(A,hit): old=0, r=-1, END -> 0 = 0, target=-1, new=-0.1
+  [pass 1 update 4 (game 3 step 1)] Q(C,hit): old=0, r=0, max(Q(D,hit)=0, Q(D,stick)=0) = 0, target=0, new=0
+  [pass 1 update 5 (game 3 step 2)] Q(D,hit): old=0, r=0, max(Q(E,hit)=0, Q(E,stick)=0) = 0, target=0, new=0
+  [pass 1 update 6 (game 3 step 3)] Q(E,stick): old=0, r=0, END -> 0 = 0, target=0, new=0
+  [pass 1 update 7 (game 4 step 1)] Q(A,hit): old=-0.1, r=0, max(Q(B,hit)=0, Q(B,stick)=0.1) = 0.1, target=0.1, new=-0.08
+  [pass 1 update 8 (game 4 step 2)] Q(B,stick): old=0.1, r=-1, END -> 0 = 0, target=-1, new=-0.01
+  [pass 2 update 9 (game 1 step 1)] Q(A,hit): old=-0.08, r=0, max(Q(B,hit)=0, Q(B,stick)=-0.01) = 0, target=0, new=-0.072
+  [pass 2 update 10 (game 1 step 2)] Q(B,stick): old=-0.01, r=1, END -> 0 = 0, target=1, new=0.091
+  [pass 2 update 11 (game 2 step 1)] Q(A,hit): old=-0.072, r=-1, END -> 0 = 0, target=-1, new=-0.1648
+  [pass 2 update 12 (game 3 step 1)] Q(C,hit): old=0, r=0, max(Q(D,hit)=0, Q(D,stick)=0) = 0, target=0, new=0
+  [pass 2 update 13 (game 3 step 2)] Q(D,hit): old=0, r=0, max(Q(E,hit)=0, Q(E,stick)=0) = 0, target=0, new=0
+  [pass 2 update 14 (game 3 step 3)] Q(E,stick): old=0, r=0, END -> 0 = 0, target=0, new=0
+  [pass 2 update 15 (game 4 step 1)] Q(A,hit): old=-0.1648, r=0, max(Q(B,hit)=0, Q(B,stick)=0.091) = 0.091, target=0.091, new=-0.13922
+  [pass 2 update 16 (game 4 step 2)] Q(B,stick): old=0.091, r=-1, END -> 0 = 0, target=-1, new=-0.0181
+Final Q-table after pass 2 (unvisited entries are the initial 0, not evidence):
+  A: Q(hit)=-0.13922, Q(stick)=0, greedy = stick
+  B: Q(hit)=0, Q(stick)=-0.0181, greedy = hit
+  C: Q(hit)=0, Q(stick)=0, greedy = tie
+  D: Q(hit)=0, Q(stick)=0, greedy = tie
+  E: Q(hit)=0, Q(stick)=0, greedy = tie
+
+======================================================================
+PAPER VERSUS PROGRAM
+Compared 97 paper results: 97 match (tolerance 1e-09), 0 differ.

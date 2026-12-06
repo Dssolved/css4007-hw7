@@ -1,0 +1,4 @@
+seed,games,sweeps,converged,final_max_change,states_seen,states_without_estimate,states_affected_by_missing_successor
+33,100,5,True,0.000e+00,118,0,0
+33,1000,11,True,1.287e-07,247,0,0
+33,10000,11,True,1.817e-07,280,0,0

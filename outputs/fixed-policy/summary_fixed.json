@@ -1,0 +1,95 @@
+{
+  "11": {
+    "games_requested": 10000,
+    "games_saved": 10000,
+    "cutoffs": 0,
+    "model": {
+      "100": {
+        "sweeps": 6,
+        "converged": true,
+        "final_delta": 0.0,
+        "n_states": 96,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "1000": {
+        "sweeps": 12,
+        "converged": true,
+        "final_delta": 2.198149440246766e-10,
+        "n_states": 243,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "10000": {
+        "sweeps": 11,
+        "converged": true,
+        "final_delta": 3.4149432703856064e-07,
+        "n_states": 280,
+        "n_unobserved": 0,
+        "n_affected": 0
+      }
+    }
+  },
+  "22": {
+    "games_requested": 10000,
+    "games_saved": 10000,
+    "cutoffs": 0,
+    "model": {
+      "100": {
+        "sweeps": 6,
+        "converged": true,
+        "final_delta": 0.0,
+        "n_states": 116,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "1000": {
+        "sweeps": 10,
+        "converged": true,
+        "final_delta": 5.023469650256018e-07,
+        "n_states": 245,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "10000": {
+        "sweeps": 11,
+        "converged": true,
+        "final_delta": 9.137775514034274e-08,
+        "n_states": 280,
+        "n_unobserved": 0,
+        "n_affected": 0
+      }
+    }
+  },
+  "33": {
+    "games_requested": 10000,
+    "games_saved": 10000,
+    "cutoffs": 0,
+    "model": {
+      "100": {
+        "sweeps": 5,
+        "converged": true,
+        "final_delta": 0.0,
+        "n_states": 118,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "1000": {
+        "sweeps": 11,
+        "converged": true,
+        "final_delta": 1.2868863413784126e-07,
+        "n_states": 247,
+        "n_unobserved": 0,
+        "n_affected": 0
+      },
+      "10000": {
+        "sweeps": 11,
+        "converged": true,
+        "final_delta": 1.8170212767731897e-07,
+        "n_states": 280,
+        "n_unobserved": 0,
+        "n_affected": 0
+      }
+    }
+  }
+}
